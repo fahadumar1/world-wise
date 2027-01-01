@@ -1,14 +1,10 @@
-import Spinner from "./Spinner";
 import CityItem from "./CityItem";
 import Message from "./Message";
 import styles from "./CityList.module.css";
-import { useCitiesProvider } from "../contexts/CitiesContext";
+import { cities } from "../../data/cities.json";
 const CityList = () => {
-  const { cities, isLoading } = useCitiesProvider();
 
-  return isLoading ? (
-    <Spinner />
-  ) : cities.length ? (
+  return cities.length ? (
     <ul className={styles.cityList}>
       {cities.map((city) => (
         <CityItem key={city.id} city={city} />

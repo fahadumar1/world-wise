@@ -1,8 +1,7 @@
 import { useParams } from "react-router-dom";
 import styles from "./City.module.css";
-import Spinner from "./Spinner";
-import { useCitiesProvider } from "../contexts/CitiesContext";
-import { useEffect } from "react";
+import { cities } from "../../data/cities.json";
+import Message from "./Message";
 import BackButton from "./BackButton";
 const formatDate = (date) =>
   new Intl.DateTimeFormat("en", {
@@ -14,14 +13,11 @@ const formatDate = (date) =>
 
 function City() {
   const { id } = useParams();
-  const { isLoading, getCity, currentCity } = useCitiesProvider();
-  useEffect(() => {
-    getCity(id);
-  }, [id]);
-  if (isLoading) {
-    return <Spinner />;
+  const city = cities.find((entry) => String(entry.id) === id);
+  if (!city) {
+    return <Message message="City not found" />;
   }
-  const { cityName, emoji, date, notes } = currentCity;
+  const { cityName, emoji, date, notes } = city;
   return (
     <div className={styles.city}>
       <div className={styles.row}>
